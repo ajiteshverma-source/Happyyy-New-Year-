@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 2026 💙</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #00d2ff;
+            --deep-blue: #060b28;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #0a192f 0%, #060b28 100%);
+            color: white;
+            overflow: hidden;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--d) infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        .slide {
+            display: none; 
+            height: 100vh; 
+            width: 100%; 
+            padding: 20px;
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            place-items: center; 
+            align-content: center;
+            opacity: 0; 
+            transition: opacity 0.8s ease;
+            z-index: 10;
+        }
+        .slide.active { display: grid; opacity: 1; }
+
+        .main-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            max-width: 450px; 
+            width: 90vw; 
+            padding: 2.5rem 1.8rem;
+            border-radius: 32px; 
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .gift-container { width: 140px; height: 140px; margin: 0 auto; cursor: pointer; position: relative; }
+        .gift-box { width: 100%; height: 100%; background: #1e40af; border-radius: 12px; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .gift-lid {
+            width: 110%; height: 30px; background: #3b82f6;
+            position: absolute; top: -10px; left: -5%; border-radius: 6px;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+        }
+        .gift-container:hover .gift-lid { transform: translateY(-30px) rotate(-10deg); }
+
+        .letter-content {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e293b;
+            padding: 30px 20px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .letter-headline {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .line-anim {
+            opacity: 0; transform: translateY(15px);
+            display: block; margin-bottom: 12px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem; line-height: 1.5;
+        }
+        .active .line-anim { animation: fadeInUp 0.8s forwards; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        .btn-blue {
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            color: white; padding: 0.8rem 2.2rem; border-radius: 50px;
+            font-weight: 700; transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .kiss-particle { position: absolute; font-size: 2.5rem; pointer-events: none; animation: floatUp var(--d) linear forwards; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100vh) translateX(var(--x)) rotate(var(--r)); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://files.catbox.moe/2o5ai7.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars-container" id="stars"></div>
+
+<div id="slide1" class="slide active">
+    <div class="main-card">
+        <h2 class="text-3xl font-bold mb-10 text-blue-200">Open it, Beautiful... 🎁</h2>
+        <div class="gift-container" onclick="openGift()">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-5xl z-10">🪄</div>
+            <div class="gift-lid" id="lid"></div>
+            <div class="gift-box"></div>
+        </div>
+    </div>
+</div>
+
+<div id="slide2" class="slide">
+    <div class="main-card">
+        <h1 class="text-4xl font-extrabold mb-6">Happy New Year <br><span class="text-blue-400">Wifffyyyy ❤️</span></h1>
+        <div class="text-7xl mb-8 animate-bounce">🎇🥂</div>
+        <button onclick="showSlide(3)" class="btn-blue">I have a surprise 💌</button>
+    </div>
+</div>
+
+<div id="slide3" class="slide">
+    <div class="main-card">
+        <div class="text-8xl mb-8">📬</div>
+        <h2 class="text-2xl mb-8 font-semibold text-blue-100">A special letter for you...</h2>
+        <button onclick="showSlide(4)" class="btn-blue">Read it, Baby ❤️</button>
+    </div>
+</div>
+
+<div id="slide4" class="slide">
+    <div class="main-card overflow-y-auto max-h-[90vh]">
+        <div class="letter-content">
+            <h1 class="letter-headline">My Dear Khargosh...</h1>
+            <span class="line-anim" style="animation-delay: 0.5s;">Pata hi nahi chala ye waqt kaise guzar gaya....</span>
+            <span class="line-anim" style="animation-delay: 1.8s;">Bohot ups & downs aaye but we both stood strong holding eachothers hand. ❤️</span>
+            <span class="line-anim" style="animation-delay: 3.2s;">Neither you're perfect nor me.... We both make each other perfect and that's what <b>Sarshree</b> are ❤️🤌🏻</span>
+            <span class="line-anim" style="animation-delay: 5.0s;">With this new year I wanna say, always be mine and you're the best girl of my life bachaaa ❤️</span>
+            <span class="line-anim" style="animation-delay: 6.8s;">You're my soulmate, my love and my cutee baby girl and I'll never leave your tiny little hands ❤️</span>
+            <span class="line-anim" style="animation-delay: 8.5s;">May this new year be the best for both of us... And our love grows stronger than before ❤️</span>
+            <span class="line-anim" style="animation-delay: 10s;">Wishing you a very happy new year my khargoshhh. Waheguru tujhe humesha khush rakhe ❤️</span>
+        </div>
+        <button onclick="showSlide(5)" class="btn-blue mt-8 w-full">I have a question... 🫣</button>
+    </div>
+</div>
+
+<div id="slide5" class="slide">
+    <div class="main-card">
+        <h2 class="text-2xl font-bold mb-6 text-blue-200">A Little Game! 🧐</h2>
+        <p class="text-lg text-gray-300 mb-8">Look at your keyboard...</p>
+        <div class="bg-white/5 border border-white/20 rounded-2xl p-8 mb-8">
+            <p class="text-xl">Look between <br><span class="text-6xl font-bold text-blue-400">Y</span> and <span class="text-6xl font-bold text-blue-400">I</span></p>
+        </div>
+        <button onclick="revealU()" id="uBtn" class="btn-blue">I'm looking!</button>
+        <div id="uReveal" class="hidden mt-6 animate-pulse text-5xl font-bold text-blue-400">It's U! 🫵💙</div>
+        <button id="toSlide6" class="hidden btn-blue mt-8" onclick="showSlide(6)">One last thing... 🥺</button>
+    </div>
+</div>
+
+<div id="slide6" class="slide">
+    <div class="main-card">
+        <h2 class="text-2xl font-bold mb-6 text-blue-200">Charge our 2026 Love!</h2>
+        <div class="w-full h-5 bg-white/10 rounded-full mb-8 overflow-hidden border border-white/20">
+            <div id="meterFill" class="h-full bg-blue-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="heartTap" onclick="chargeLove()" class="text-8xl cursor-pointer active:scale-90 transition-transform mx-auto">💙</div>
+        <p id="meterStatus" class="mt-6 text-blue-300 font-bold">Tap the heart to load...</p>
+        <button id="toFinale" class="hidden btn-blue mt-8" onclick="showSlide(7)">Unlock your gift 💋</button>
+    </div>
+</div>
+
+<div id="slide7" class="slide">
+    <div class="main-card">
+        <h2 class="text-3xl font-bold mb-6 text-blue-100">Happy 2026!</h2>
+        <p class="mb-10 text-blue-300">Touch the heart for your New Year gift</p>
+        <div id="kissTarget" class="text-9xl cursor-pointer mx-auto" onclick="burstKisses()">💙</div>
+        <div id="finalMessage" class="hidden mt-10">
+            <p class="text-3xl font-bold text-blue-400 animate-bounce">Mwahhh! Love you! 💋</p>
+            <button onclick="location.reload()" class="mt-8 text-xs text-blue-500 underline">Replay Our Magic</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Create Background Stars
+    const starsContainer = document.getElementById('stars');
+    for(let i=0; i<100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 'px';
+        star.style.width = size; star.style.height = size;
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.setProperty('--d', Math.random() * 3 + 2 + 's');
+        starsContainer.appendChild(star);
+    }
+
+    function showSlide(n) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById('slide' + n).classList.add('active');
+    }
+
+    function openGift() {
+        const music = document.getElementById('bgMusic');
+        music.play().catch(e => console.log("Audio play started."));
+        
+        document.getElementById('lid').style.transform = 'translateY(-150px) rotate(-15deg)';
+        setTimeout(() => showSlide(2), 800);
+    }
+
+    function revealU() {
+        document.getElementById('uBtn').classList.add('hidden');
+        document.getElementById('uReveal').classList.remove('hidden');
+        document.getElementById('toSlide6').classList.remove('hidden');
+    }
+
+    let loveCharge = 0;
+    function chargeLove() {
+        if (loveCharge < 100) {
+            loveCharge += 25;
+            document.getElementById('meterFill').style.width = loveCharge + '%';
+            document.getElementById('meterStatus').innerText = loveCharge + '% Loaded';
+            if (loveCharge >= 100) {
+                document.getElementById('meterStatus').innerText = 'Love Fully Loaded! ❤️';
+                document.getElementById('heartTap').innerText = '💍';
+                document.getElementById('toFinale').classList.remove('hidden');
+            }
+        }
+    }
+
+    function burstKisses() {
+        document.getElementById('kissTarget').innerText = '😘';
+        document.getElementById('finalMessage').classList.remove('hidden');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.innerHTML = Math.random() > 0.4 ? '💋' : '💙';
+            p.className = 'kiss-particle';
+            p.style.left = '50%'; p.style.bottom = '20%';
+            p.style.setProperty('--d', (Math.random() * 2 + 1) + 's');
+            p.style.setProperty('--x', (Math.random() - 0.5) * 600 + 'px');
+            p.style.setProperty('--r', Math.random() * 720 + 'deg');
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 3000);
+        }
+    }
+</script>
+</body>
+</html>
